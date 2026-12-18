@@ -1,0 +1,8 @@
+---
+fixes:
+  - |
+    ``CompactionHook`` now clamps the estimated non-message overhead to zero when the configured
+    ``TokenCounter`` overestimates the message count relative to the provider-reported context
+    size. This prevents the compaction target from being inflated above
+    ``context_window * compact_to`` and stops a negative ``context_tokens`` value from being
+    written into the Agent's ``State``.

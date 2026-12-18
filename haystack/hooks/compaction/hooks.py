@@ -225,6 +225,9 @@ class CompactionHook:
                 message_tokens=message_tokens,
                 estimated=estimated,
             )
+            # Non-message overhead cannot be negative. Leaving it negative would inflate the target and let `_apply`
+            # write a negative `context_tokens` into State.
+            overhead = 0
         target_tokens = max(int(self.context_window * self.compact_to) - overhead, 0)
 
         if span is not None:
